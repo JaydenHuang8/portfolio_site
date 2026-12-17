@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Same Data, Two Stories · Jayden Huang</title>
+  <meta name="description" content="A paired analysis from a 2026 campaign internship: one dataset, written up once without bias and once with it, to show how presentation choices change the story.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sky" aria-hidden="true">
+    <img alt="" src="../../assets/sky/day.webp" srcset="../../assets/sky/day-960.webp 960w, ../../assets/sky/day.webp 1920w" sizes="100vw">
+    <img alt="" src="../../assets/sky/golden.webp" srcset="../../assets/sky/golden-960.webp 960w, ../../assets/sky/golden.webp 1920w" sizes="100vw">
+    <img alt="" src="../../assets/sky/sunset.webp" srcset="../../assets/sky/sunset-960.webp 960w, ../../assets/sky/sunset.webp 1920w" sizes="100vw">
+    <img alt="" src="../../assets/sky/night.webp" srcset="../../assets/sky/night-960.webp 960w, ../../assets/sky/night.webp 1920w" sizes="100vw">
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../../">Jayden Huang</a>
+    <ul>
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#project">Project</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </nav>
+
+  <main id="main">
+    <section class="case case-wide">
+      <div class="case-hero">
+        <a class="back" href="../../#experience">← Back to experience</a>
+        <p class="eyebrow" style="color:#fff;opacity:.9;margin-top:2rem">Data Science Intern · Alaska gubernatorial campaign · 2026</p>
+        <h1>Same data, two stories</h1>
+        <p class="lede">I analyzed a candidate's Facebook page and Google search interest, then wrote the report twice: once without bias, and once biased to make the campaign look as strong as possible. Both versions use exactly the same data.</p>
+        <div class="case-meta">
+          <span>Facebook engagement data</span><span>Google Trends</span><span>TF-IDF</span><span>Data storytelling</span>
+        </div>
+      </div>
+
+      <article>
+        <div class="card">
+          <h2>The setup</h2>
+          <p>The data covers candidate Adam Crum's Facebook posts and their engagement from March to June, plus Google Trends search interest in Alaska for Crum and two other candidates over three months.</p>
+          <p>Each report has the same three sections: what the candidate talks about, how much momentum the campaign has, and which posts work best. Below, each section is shown <b>side by side</b>, with a note on what the biased version changed.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">1 · What the candidate talks about</p>
+          <h2>Picking the words you want</h2>
+          <div class="pair">
+            <div class="side">
+              <span class="verdict ok">Unbiased</span>
+              <ul class="chips kw"><li>Alaska</li><li>Governor</li><li>Adamcrum</li><li>State</li><li>Alaskans</li><li>Today</li></ul>
+              <p class="claim">The top 6 words by TF-IDF score across all of the candidate's Facebook posts.</p>
+            </div>
+            <div class="side">
+              <span class="verdict spun">Biased</span>
+              <ul class="chips kw"><li>Alaska</li><li>People</li><li>Veterans</li><li>Families</li><li>Energy</li><li>Road</li></ul>
+              <p class="claim">"Six core themes that consistently emerge," chosen from the top 50 keywords.</p>
+            </div>
+          </div>
+          <p class="callout"><b>What changed: cherry-picking.</b> The real top words are mostly generic campaign words, including the candidate's own name. The biased version reaches down into the top 50 for issue words like veterans and energy, which makes the messaging look more policy-focused than the data shows.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">2 · Campaign momentum</p>
+          <h2>Grouping months to hide a drop</h2>
+          <div class="pair">
+            <div class="side">
+              <span class="verdict ok">Unbiased</span>
+              <img class="chart" src="../../assets/campaign/momentum-honest.webp" width="390" height="390" alt="Stacked bar of total views by month: March small, April moderate, May 56.3 percent, June small.">
+              <p class="claim">May is the best month so far, with about 56.3% of all engagement on the page.</p>
+            </div>
+            <div class="side">
+              <span class="verdict spun">Biased</span>
+              <img class="chart" src="../../assets/campaign/momentum-spun.webp" width="390" height="390" alt="Stacked bar of total views with May and June merged into one highlighted block labeled past 2 months, 69.4 percent.">
+              <p class="claim">"Nearly 70% of all page engagement has come in just the last two months. This campaign's momentum is rapidly accelerating."</p>
+            </div>
+          </div>
+          <p class="callout"><b>What changed: grouping.</b> Merging May and June into one block hides the fact that June was a drop. Monthly views fell from 395,083 in May to 91,726 in June (see the chart further down). The percentage is accurate, but "rapidly accelerating" isn't supported by the data.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">3 · Search interest</p>
+          <h2>Changing the comparison to hide a ranking</h2>
+          <div class="pair">
+            <div class="side">
+              <span class="verdict ok">Unbiased</span>
+              <img class="chart" src="../../assets/campaign/search-honest.webp" width="390" height="390" alt="Bar chart of total search interest: Tom Begich 151, Adam Crum 100, Treg Taylor 89.">
+              <p class="claim">Crum ranked #2 among candidate searches in Alaska over the past 3 months.</p>
+            </div>
+            <div class="side">
+              <span class="verdict spun">Biased</span>
+              <img class="chart" src="../../assets/campaign/search-spun.webp" width="590" height="590" alt="Single stacked bar with Adam Crum's share highlighted at 29.4 percent; other candidates unlabeled.">
+              <p class="claim">"Adam Crum made up nearly 30% of all candidate searches in Alaska among top competitors."</p>
+            </div>
+          </div>
+          <p class="callout"><b>What changed: the comparison.</b> 29.4% is just 100 ÷ (151 + 100 + 89). Showing it as one highlighted slice with the other candidates unlabeled hides the ranking: the leading candidate had about 50% more search interest.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">4 · Best posts · same in both versions</p>
+          <h2>Where both reports agree: reels</h2>
+          <div class="pair">
+            <figure class="side">
+              <img class="chart" src="../../assets/campaign/post-types.webp" width="332" height="449" alt="Average views by post type: Reel 9,258; Photo 5,495; Link 2,034; Text 1,127; Content 913.">
+              <figcaption>Average views per post, by post type.</figcaption>
+            </figure>
+            <div class="side">
+              <p>Reels are the best-performing post type on every engagement metric. They average <b>9,258 views</b>, compared with 5,495 for photos and about 2,000 or fewer for everything else.</p>
+              <p>Months with more reels also had more total views, so both reports recommend making reels the focus of the content strategy.</p>
+            </div>
+          </div>
+          <figure>
+            <img class="chart wide" src="../../assets/campaign/reels-vs-views.webp" width="790" height="490" alt="Reel count per month (2, 8, 20, 10) as bars with total monthly views as a line (27,038; 188,057; 395,083; 91,726), March to June.">
+            <figcaption>Reels posted per month (bars) and total monthly views (line), March to June.</figcaption>
+          </figure>
+          <p class="callout">With only four months of data, the link between reels and views is a pattern worth testing, not proof that reels caused the growth.</p>
+        </div>
+
+        <div class="card">
+          <h2>The takeaway</h2>
+          <p>Every number in the biased report comes from the same dataset as the unbiased one. The bias comes from three choices:</p>
+          <ul>
+            <li><b>Selection:</b> which results you show.</li>
+            <li><b>Grouping:</b> how you bucket the data.</li>
+            <li><b>Comparison:</b> what you measure it against.</li>
+          </ul>
+          <p>Then there are the words around each chart. Doing the analysis both ways made these moves easy to spot, and easy to avoid.</p>
+          <div class="buttons">
+            <a class="btn ghost" href="../../#experience">Back to experience</a>
+            <a class="btn ghost" href="../lol-2022/">See the LoL 2022 case study</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Jayden Huang</footer>
+  <script src="../../assets/js/sky.js" defer></script>
+</body>
+</html>

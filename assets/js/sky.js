@@ -49,6 +49,32 @@
   window.addEventListener('resize', onScroll);
   setTheme(root.dataset.theme || 'light', false);
 
+  // Copy-email button: works even when the visitor has no mail app set up.
+  document.querySelectorAll('.copy-email').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      } catch (e) {
+        const t = document.createElement('textarea');
+        t.value = email;
+        t.setAttribute('readonly', '');
+        t.style.position = 'absolute';
+        t.style.left = '-9999px';
+        document.body.appendChild(t);
+        t.select();
+        try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+        t.remove();
+      }
+      btn.textContent = ok ? 'Copied!' : email;
+      clearTimeout(btn._reset);
+      btn._reset = setTimeout(() => { btn.textContent = label; }, 2000);
+    });
+  });
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
