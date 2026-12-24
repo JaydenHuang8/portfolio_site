@@ -33,7 +33,7 @@
     <a class="brand" href="#top">Jayden Huang</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#project">Project</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -50,7 +50,7 @@
       <h1>Jayden Huang</h1>
       <p class="lede">I turn messy, real-world data into clear answers, and I'm getting into research on how large language models remember things.</p>
       <div class="buttons">
-        <a class="btn primary" href="#project">See my work</a>
+        <a class="btn primary" href="#projects">See my work</a>
         <a class="btn ghost" href="#contact">Email me</a>
         <a class="btn ghost" href="https://github.com/JaydenHuang8" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -68,19 +68,45 @@
         </div>
         <div class="card research">
           <p class="eyebrow">Currently exploring</p>
-          <span class="tag">Research interest · project in progress</span>
+          <span class="tag">Research interest</span>
           <h3>Memory in large language models</h3>
           <p>How do LLMs store what they know, and can that knowledge live in a separate module that can be updated without retraining the whole model?</p>
-          <p>I'm starting a small project to test an updatable parametric memory module that connects to a larger LLM.</p>
+          <p>My first project on this trains a small add-on overnight, so a model can follow one user’s preferences.</p>
+          <a class="role-link" href="projects/llm-memory/">See the memory project →</a>
         </div>
       </div>
     </section>
 
-    <section id="project" aria-labelledby="project-title">
-      <div class="card feature">
+    <section class="projects" id="projects" aria-label="Projects">
+      <div class="card feature" id="llm-memory">
         <div>
           <p class="eyebrow">Featured project</p>
-          <h2 id="project-title">Do pro League of Legends leagues play differently?</h2>
+          <h2>Teaching a language model to remember</h2>
+          <p>AI assistants often remember people by pasting notes into every prompt. I tested another way, inspired by how the brain turns experiences into habits: training a small add-on every night. It matched a written profile, with nothing in the prompt.</p>
+          <p class="muted">Language models · LoRA · Memory · Python · PyTorch</p>
+          <div class="buttons">
+            <a class="btn primary" href="projects/llm-memory/">See how it works</a>
+            <a class="btn ghost" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences" target="_blank" rel="noopener">View code</a>
+          </div>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><b>72%</b><span>of preferences followed</span></div>
+            <div class="stat"><b>0</b><span>extra tokens per prompt</span></div>
+          </div>
+          <div class="bars" role="img" aria-label="Preferences followed: no memory 35 percent, written profile 68 percent, add-on 72 percent">
+            <div class="bar-row"><span>No memory</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span>35%</span></div>
+            <div class="bar-row"><span>Profile</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span>68%</span></div>
+            <div class="bar-row"><span>Add-on</span><div class="bar-track"><div class="bar-fill hi" style="width:72%"></div></div><span>72%</span></div>
+          </div>
+          <p class="muted" style="font-size:.85rem;margin-top:.6rem">Preferences followed, average of three simulated users.</p>
+        </div>
+      </div>
+
+      <div class="card feature" id="lol-2022">
+        <div>
+          <p class="eyebrow">Data analysis</p>
+          <h2>Do pro League of Legends leagues play differently?</h2>
           <p>I analyzed 2022 professional League of Legends match data from the four major leagues to compare performance across leagues and player positions. Then I built a model that predicts a player's position from their end-of-game stats.</p>
           <p class="muted">Python · pandas · matplotlib · scikit-learn · hypothesis testing</p>
           <div class="buttons">

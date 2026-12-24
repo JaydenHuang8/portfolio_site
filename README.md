@@ -7,7 +7,8 @@ Plain HTML/CSS/JS, no build step. GitHub Pages serves it straight from the repo 
 ## Structure
 
 ```
-index.html                 home: hero, about + research, featured project, experience, skills, contact
+index.html                 home: hero, about + research, projects, experience, skills, contact
+projects/llm-memory/       language model memory project (Dec 2026)
 projects/lol-2022/         League of Legends 2022 case study
 assets/css/style.css       all styles (light + dark theme)
 assets/js/sky.js           painted-sky crossfade on scroll + theme toggle

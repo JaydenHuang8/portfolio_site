@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching a language model to remember · Jayden Huang</title>
+  <meta name="description" content="A small add-on, trained overnight, that lets a language model follow one user’s preferences without any notes in the prompt.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sky" aria-hidden="true">
+    <img alt="" src="../../assets/sky/day.webp" srcset="../../assets/sky/day-960.webp 960w, ../../assets/sky/day.webp 1920w" sizes="100vw">
+    <img alt="" src="../../assets/sky/golden.webp" srcset="../../assets/sky/golden-960.webp 960w, ../../assets/sky/golden.webp 1920w" sizes="100vw">
+    <img alt="" src="../../assets/sky/sunset.webp" srcset="../../assets/sky/sunset-960.webp 960w, ../../assets/sky/sunset.webp 1920w" sizes="100vw">
+    <img alt="" src="../../assets/sky/night.webp" srcset="../../assets/sky/night-960.webp 960w, ../../assets/sky/night.webp 1920w" sizes="100vw">
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../../">Jayden Huang</a>
+    <ul>
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#projects">Projects</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#skills">Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </nav>
+
+  <main id="main">
+    <section class="case">
+      <div class="case-hero">
+        <a class="back" href="../../#projects">← Back to home</a>
+        <p class="eyebrow" style="color:#fff;opacity:.9;margin-top:2rem">Project · December 2026</p>
+        <h1>Teaching a language model to remember</h1>
+        <p class="lede">A small add-on, trained overnight, that lets a language model follow one user’s preferences without any notes in the prompt.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences" target="_blank" rel="noopener">View code</a>
+          <a class="btn ghost" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences/blob/main/outputs/report.md" target="_blank" rel="noopener">Read the report</a>
+        </div>
+      </div>
+
+      <article>
+        <div class="card key-numbers">
+          <div class="result">
+            <div class="stat"><b>72%</b><span>of preferences followed</span></div>
+            <div class="stat"><b>0</b><span>extra tokens per prompt</span></div>
+            <div class="stat"><b>68%</b><span>for the written profile it was compared with</span></div>
+          </div>
+          <p class="muted">Average of three simulated users on day 10, the last test day.</p>
+        </div>
+
+        <div class="card">
+          <h2>The problem</h2>
+          <p>A common way to give an AI assistant memory is to write notes about the user and paste them into every prompt. The notes are read again for every question, and the model itself never learns anything.</p>
+          <h2>The idea</h2>
+          <p>The brain seems to use two kinds of memory. The <b>hippocampus</b> quickly stores single events, and the <b>neocortex</b> slowly absorbs the patterns behind them, helped by replay during sleep. I gave a language model the same split: stored conversations for events, and a small trainable add-on for habits.</p>
+        </div>
+
+        <div class="card">
+          <h2>How it works</h2>
+          <p>I tested it on simulated users whose preferences I knew, such as formal emails at work but casual chats with friends. They never state these preferences, so the model has to pick them up from how they react.</p>
+          <div class="loop">
+            <ol class="loop-steps">
+              <li class="step">
+                <div class="step-sky day"></div>
+                <h3>Day</h3>
+                <p>The user has six conversations. They’re stored word for word.</p>
+                <span class="tag">Hippocampus: single events</span>
+              </li>
+              <li class="step">
+                <div class="step-sky evening"></div>
+                <h3>Evening</h3>
+                <p>Claude looks for patterns in what the user asked to have changed, and scores each one as a habit or a one-time request.</p>
+              </li>
+              <li class="step">
+                <div class="step-sky night"></div>
+                <h3>Night: teacher</h3>
+                <p>The language model answers 80 practice requests, most of them with relevant past conversations in its prompt.</p>
+              </li>
+              <li class="step">
+                <div class="step-sky night late"></div>
+                <h3>Night: student</h3>
+                <p>The same model answers without those conversations. Only its small add-on is trained, until its answers get closer to the teacher’s.</p>
+                <span class="tag">Neocortex: lasting habits</span>
+              </li>
+            </ol>
+            <p class="loop-back"><span>Repeats for 10 simulated days</span></p>
+          </div>
+          <p><b>The test, on days 4, 7 and 10:</b> the model answers 66 new questions with nothing about the user in the prompt. A second AI model judges which preferences each answer follows.</p>
+          <p>The add-on has about 33 million numbers, less than 1% of the model’s 4 billion. The model itself never changes.</p>
+          <p class="callout">I set the direction and the key decisions, and worked with an AI coding agent on the implementation.</p>
+        </div>
+
+        <div class="card">
+          <h2>What I found</h2>
+          <p>On three simulated users kept out of all tuning, the add-on followed <b>72%</b> of their preferences. A written profile reached 68%, and no memory 35%. The add-on matched the profile, and it was strongest when the right answer depended on the situation.</p>
+          <table class="scores">
+            <caption>Average of three simulated users on day 10</caption>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">Preferences followed</th><th scope="col" class="num">Extra tokens per prompt</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row">No memory</th>
+                  <td><div class="score"><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span>35%</span></div></td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Written profile</th>
+                  <td><div class="score"><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span>68%</span></div></td>
+                  <td class="num">234</td>
+                </tr>
+                <tr class="main">
+                  <th scope="row">Add-on with filter <small>the main method</small></th>
+                  <td><div class="score"><div class="bar-track"><div class="bar-fill hi" style="width:72%"></div></div><span>72%</span></div></td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Add-on without filter</th>
+                  <td><div class="score"><div class="bar-track"><div class="bar-fill" style="width:77%"></div></div><span>77%</span></div></td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <th scope="row">True preferences given directly <small>upper reference</small></th>
+                  <td><div class="score"><div class="bar-track"><div class="bar-fill" style="width:81%"></div></div><span>81%</span></div></td>
+                  <td class="num">174</td>
+                </tr>
+            </tbody>
+          </table>
+          <p class="callout">Why 72% is the headline and not 77%: I chose the version with the filter as the main method before the test. Switching to the higher number afterwards would be cherry-picking.</p>
+          <details>
+            <summary>See the planned comparisons with 95% intervals</summary>
+            <figure>
+              <img class="chart wide" src="../../assets/memory/hypotheses.webp" width="1440" height="544" loading="lazy" alt="Four planned comparisons on day 10, each with an average, a 95% interval and one dot per user.">
+              <figcaption>H1 compares the add-on with the written profile (“text profile” in the chart). H2a and H2b test the filter, and H3 tests looking up only conversations from the same situation.</figcaption>
+            </figure>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2>What didn’t work</h2>
+          <p>I added a filter to ignore one-time requests. It looked promising on my practice user, but the gain disappeared on new ones. That’s why I test on data that played no part in building the system.</p>
+          <h3>Limits</h3>
+          <p>The test used three simulated users, and each add-on was trained once. Answer quality also dropped by 0.3 to 0.5 points on a 5-point scale, less than with the written profile (0.5 to 0.7).</p>
+        </div>
+
+        <div class="card">
+          <h2>Tools used</h2>
+          <ul class="chips">
+            <li>Python</li><li>PyTorch</li><li>Hugging Face Transformers</li><li>PEFT (LoRA)</li><li>Qwen3-4B</li><li>Claude API</li><li>Google Colab (A100 GPU)</li><li>pandas</li><li>matplotlib</li>
+          </ul>
+          <div class="buttons">
+            <a class="btn primary" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences/blob/main/outputs/report.md" target="_blank" rel="noopener">Read the report</a>
+            <a class="btn ghost" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences" target="_blank" rel="noopener">View code</a>
+            <a class="btn ghost" href="../../#projects">Back to home</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Jayden Huang</footer>
+  <script src="../../assets/js/sky.js" defer></script>
+</body>
+</html>
