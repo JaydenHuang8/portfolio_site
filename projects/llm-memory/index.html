@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Teaching a language model to remember · Jayden Huang</title>
-  <meta name="description" content="A small add-on, trained overnight, that lets a language model follow one user’s preferences without any notes in the prompt.">
+  <meta name="description" content="A small add-on, trained overnight, that lets a language model follow one user's preferences without any notes in the prompt.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
         <a class="back" href="../../#projects">← Back to home</a>
         <p class="eyebrow" style="color:#fff;opacity:.9;margin-top:2rem">Project · December 2026</p>
         <h1>Teaching a language model to remember</h1>
-        <p class="lede">A small add-on, trained overnight, that lets a language model follow one user’s preferences without any notes in the prompt.</p>
+        <p class="lede">A small add-on, trained overnight, that lets a language model follow one user's preferences without any notes in the prompt.</p>
         <div class="buttons">
           <a class="btn primary" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences" target="_blank" rel="noopener">View code</a>
           <a class="btn ghost" href="https://github.com/JaydenHuang8/Pmem-for-regularities-and-preferences/blob/main/outputs/report.md" target="_blank" rel="noopener">Read the report</a>
@@ -81,7 +81,7 @@
               <li class="step">
                 <div class="step-sky day"></div>
                 <h3>Day</h3>
-                <p>The user has six conversations. They’re stored word for word.</p>
+                <p>The user has six conversations. They're stored word for word.</p>
                 <span class="tag">Hippocampus: single events</span>
               </li>
               <li class="step">
@@ -97,14 +97,14 @@
               <li class="step">
                 <div class="step-sky night late"></div>
                 <h3>Night: student</h3>
-                <p>The same model answers without those conversations. Only its small add-on is trained, until its answers get closer to the teacher’s.</p>
+                <p>The same model answers without those conversations. Only its small add-on is trained, until its answers get closer to the teacher's.</p>
                 <span class="tag">Neocortex: lasting habits</span>
               </li>
             </ol>
             <p class="loop-back"><span>Repeats for 10 simulated days</span></p>
           </div>
           <p><b>The test, on days 4, 7 and 10:</b> the model answers 66 new questions with nothing about the user in the prompt. A second AI model judges which preferences each answer follows.</p>
-          <p>The add-on has about 33 million numbers, less than 1% of the model’s 4 billion. The model itself never changes.</p>
+          <p>The add-on has about 33 million numbers, less than 1% of the model's 4 billion. The model itself never changes.</p>
           <p class="callout">I set the direction and the key decisions, and worked with an AI coding agent on the implementation.</p>
         </div>
 
@@ -149,14 +149,14 @@
             <summary>See the planned comparisons with 95% intervals</summary>
             <figure>
               <img class="chart wide" src="../../assets/memory/hypotheses.webp" width="1440" height="544" loading="lazy" alt="Four planned comparisons on day 10, each with an average, a 95% interval and one dot per user.">
-              <figcaption>H1 compares the add-on with the written profile (“text profile” in the chart). H2a and H2b test the filter, and H3 tests looking up only conversations from the same situation.</figcaption>
+              <figcaption>H1 compares the add-on with the written profile ("text profile" in the chart). H2a and H2b test the filter, and H3 tests looking up only conversations from the same situation.</figcaption>
             </figure>
           </details>
         </div>
 
         <div class="card">
-          <h2>What didn’t work</h2>
-          <p>I added a filter to ignore one-time requests. It looked promising on my practice user, but the gain disappeared on new ones. That’s why I test on data that played no part in building the system.</p>
+          <h2>What didn't work</h2>
+          <p>I added a filter to ignore one-time requests. It looked promising on my practice user, but the gain disappeared on new ones. That's why I test on data that played no part in building the system.</p>
           <h3>Limits</h3>
           <p>The test used three simulated users, and each add-on was trained once. Answer quality also dropped by 0.3 to 0.5 points on a 5-point scale, less than with the written profile (0.5 to 0.7).</p>
         </div>

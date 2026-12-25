@@ -124,9 +124,9 @@
 
         <div class="card">
           <h2>Predicting a player's position</h2>
-          <p>This is a five-class classification problem: given one player's end-of-game stats, predict whether they played <b>top, jungle, mid, bot or support</b>. Every game has exactly one player in each position, so the classes are balanced and accuracy is a fair metric.</p>
+          <p>This is a five-class classification problem: given one player's end-of-game stats, predict whether they played <b>top, jungle, mid, bot or support</b>. Every team has exactly one player in each position, so the classes are balanced and accuracy is a fair metric.</p>
           <h3>Baseline</h3>
-          <p>A K-nearest-neighbors classifier on 16 raw features covering damage and gold (damage to champions, DPM, total gold, earned gold per minute) and vision (wards placed, WPM, vision score, control wards bought).</p>
+          <p>A K-nearest-neighbors classifier on 16 raw features, including damage and gold (damage to champions, DPM, total gold, earned gold per minute) and vision (wards placed, WPM, vision score, control wards bought).</p>
           <h3>Final model</h3>
           <p>KNN measures distance between players, so features on big scales like total gold drown out small-scale ones like wards per minute. <b>Standardizing every feature</b> fixed that. I then used <code>GridSearchCV</code> to tune the number of neighbors from 1 to 30. The best was <b>k = 20</b>.</p>
           <div class="bars" role="img" aria-label="Accuracy: baseline 60 percent, final model 78 percent">

@@ -78,7 +78,12 @@ body {
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle .moon, :root[data-theme="dark"] .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .moon { display: block; }
-@media (max-width: 720px) { .nav ul { display: none; } }
+@media (max-width: 720px) {
+  html { scroll-padding-top: 116px; }
+  .nav { flex-wrap: wrap; gap: .5rem 1rem; padding-bottom: .4rem; }
+  .nav ul { order: 3; width: 100%; justify-content: space-between; gap: .4rem; }
+  .nav ul a { display: inline-block; padding: .45rem 0; font-size: .9rem; }
+}
 
 /* ---------- layout ---------- */
 main { padding: 0 clamp(1rem, 4vw, 3rem); }
